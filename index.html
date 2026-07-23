@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DDCET Mastery 2026 | Ultimate Study Tracker & Daily Dopamine Checklist</title>
+  
+  <!-- SEO & Typography -->
+  <meta name="description" content="Ultimate GTU DDCET Engineering Exam Study Checklist and Progress Tracker with 1-topic-per-day target, weightage estimator, streak counter, and gamified dopamine hits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <div class="logo-icon">🚀</div>
+        <div class="logo-text">
+          <h1>DDCET Mastery 2026</h1>
+          <span>GTU Diploma to Degree Prep</span>
+        </div>
+      </div>
+
+      <div class="user-stats-bar">
+        <div class="stat-chip chip-streak" title="Daily Completion Streak">
+          <span>🔥</span>
+          <span id="streakVal">0 Days</span>
+        </div>
+
+        <div class="stat-chip chip-xp" title="Total Experience Points">
+          <span>⭐</span>
+          <span id="xpVal">0 XP</span>
+        </div>
+
+        <div class="stat-chip chip-level" title="Current Engineer Rank">
+          <span>👑</span>
+          <span id="levelVal">Lvl 1 • Novice</span>
+        </div>
+
+        <button class="icon-btn" id="soundToggleBtn" title="Toggle Dopamine Sound Effects">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+
+    <!-- Left Sidebar: Today's Mission & Analytics -->
+    <aside class="dashboard-sidebar">
+
+      <!-- Today's Focus Goal Banner -->
+      <div class="hero-banner" id="missionContainer">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+
+      <!-- Syllabus Completion Donut Stats -->
+      <div class="glass-card">
+        <div class="card-header-sm">
+          <div class="card-title">📊 Syllabus Progress</div>
+        </div>
+
+        <div class="progress-grid">
+          <!-- Section 1 Circle -->
+          <div class="progress-circle-card">
+            <svg class="circle-svg" viewBox="0 0 100 100">
+              <circle class="circle-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="circle-progress" id="sec1ProgressCircle" cx="50" cy="50" r="40"></circle>
+            </svg>
+            <div class="circle-text" id="overallPercentText">0%</div>
+            <div class="progress-label">Overall Done</div>
+          </div>
+
+          <!-- Section 2 Circle -->
+          <div class="progress-circle-card">
+            <svg class="circle-svg" viewBox="0 0 100 100">
+              <circle class="circle-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="circle-progress circle-progress-sec2" id="sec2ProgressCircle" cx="50" cy="50" r="40"></circle>
+            </svg>
+            <div class="circle-text" id="sec2PercentText">0%</div>
+            <div class="progress-label">Aptitude & Soft Skills</div>
+          </div>
+        </div>
+
+        <!-- Estimated Marks -->
+        <div class="marks-container">
+          <div class="marks-info">
+            <p>Estimated DDCET Score</p>
+            <div class="marks-val" id="marksVal">0 / 200</div>
+          </div>
+          <div style="font-size: 2rem;">🎯</div>
+        </div>
+      </div>
+
+      <!-- 1 Topic / Day Pacing Info -->
+      <div class="glass-card">
+        <div class="card-header-sm">
+          <div class="card-title">📅 1-Topic-A-Day Timeline</div>
+        </div>
+
+        <div class="timeline-box">
+          <div class="timeline-row">
+            <span>Topics Completed</span>
+            <span class="timeline-val" id="completedCountText">0 / 82</span>
+          </div>
+
+          <div class="timeline-row">
+            <span>Days Needed Left</span>
+            <span class="timeline-val" id="remainingDaysText">82 Days</span>
+          </div>
+
+          <div class="timeline-row">
+            <span>Target Finish Date</span>
+            <span class="timeline-val" id="targetFinishDate">-- --</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Right Main Area: Syllabus Tree Checklist & Filter Tools -->
+    <section class="content-area">
+
+      <!-- Search & Category Filters -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search subtopic, equation, law, or chapter name...">
+        </div>
+
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-tab="all">All Topics</button>
+          <button class="tab-btn" data-tab="pending">Remaining</button>
+          <button class="tab-btn" data-tab="sec1">BE-01 Science</button>
+          <button class="tab-btn" data-tab="sec2">BE-02 Aptitude</button>
+          <button class="tab-btn" data-tab="starred">⭐ Starred</button>
+        </div>
+      </div>
+
+      <!-- Accordion Syllabus Container -->
+      <div id="sectionsContainer" class="section-accordion">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+
+      <!-- Footer Utilities -->
+      <div class="footer-tools">
+        <div>GTU DDCET Syllabus • Tailored for 1 Subtopic / Day</div>
+        <div class="tool-btns">
+          <button class="secondary-btn" id="exportBtn">📥 Backup Progress</button>
+          <label class="secondary-btn" style="cursor: pointer;">
+            📤 Restore
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+          </label>
+          <button class="secondary-btn" id="resetBtn" style="color: #ef4444; border-color: rgba(239,68,68,0.3);">Reset</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Notes & Formula Modal -->
+  <div class="modal-overlay" id="notesModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="notesModalTitle">Notes & Key Formulas</h3>
+        <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <textarea id="notesTextarea" class="notes-textarea" placeholder="Write key formulas, important definitions, tricky questions, or revision notes here..."></textarea>
+      <div style="display: flex; justify-content: flex-end; gap: 0.8rem;">
+        <button class="secondary-btn" onclick="closeNotesModal()">Cancel</button>
+        <button class="btn-primary-glow" id="saveNotesBtn" style="width: auto; padding: 0.5rem 1.2rem;">Save Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="syllabus-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
